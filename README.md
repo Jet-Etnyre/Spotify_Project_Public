@@ -48,6 +48,11 @@ This project is a work in progress. Core features for top tracks, albums, artist
 
 ---
 
+## 📺 Resources
+- Initial YouTube tutorial used to get started: https://youtu.be/2if5xSaZJlg?si=Qlapkzps6Z_EHOjM
+
+---
+
 ## 📜 License  
 This project is open-source and available under the **MIT License**.  
 
