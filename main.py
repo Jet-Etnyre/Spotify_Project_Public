@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('SPOTIFY_SECRET_KEY', os.urandom(64))
+app.config['SECRET_KEY'] = os.urandom(64)
 
 client_id = os.environ.get('SPOTIPY_CLIENT_ID')
 client_secret = os.environ.get('SPOTIPY_CLIENT_SECRET')
