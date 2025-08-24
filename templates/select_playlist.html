@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Select Playlist</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="scroll-container">
+        <h1 class="centered-title">Select a Playlist</h1>
+        <div class="grid-5">
+            {% for name, url, image, id in playlists %}
+                <div class="card">
+                    <div class="rank">{{ loop.index }}.</div>
+                    <a href="{{ url }}" target="_blank">{{ name }}</a><br>
+                    {% if image %}
+                        <img src="{{ image }}" alt="{{ name }}">
+                    {% else %}
+                        <div class="no-image-placeholder">No Image</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        
+        <form action="{{ url_for('create_new_sorted_playlists') }}" method="get">
+            <label>Choose playlists:</label>
+            <div class="checkbox-container">
+                <div class="select-all-container">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="select-all" onchange="toggleAll(this)">
+                        <label for="select-all">Select All Playlists</label>
+                    </div>
+                </div>
+                {% for name, url, image, id in playlists %}
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="playlist_selection" value="{{ name }}" id="playlist-{{ loop.index }}">
+                        <label for="playlist-{{ loop.index }}">{{ name }}</label>
+                    </div>
+                {% endfor %}
+            </div>
+            <button type="submit">Show Data</button>
+        </form>
+    </div>
+
+    <script>
+        function toggleAll(selectAllCheckbox) {
+            const checkboxes = document.querySelectorAll('input[name="playlist_selection"]');
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAllCheckbox.checked;
+            });
+        }
+
+        // Update "Select All" checkbox based on individual selections
+        document.addEventListener('change', function(e) {
+            if (e.target.name === 'playlist_selection') {
+                const selectAllCheckbox = document.getElementById('select-all');
+                const playlistCheckboxes = document.querySelectorAll('input[name="playlist_selection"]');
+                const checkedBoxes = document.querySelectorAll('input[name="playlist_selection"]:checked');
+                
+                if (checkedBoxes.length === playlistCheckboxes.length) {
+                    selectAllCheckbox.checked = true;
+                    selectAllCheckbox.indeterminate = false;
+                } else if (checkedBoxes.length === 0) {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = false;
+                } else {
+                    selectAllCheckbox.checked = false;
+                    selectAllCheckbox.indeterminate = true;
+                }
+            }
+        });
+    </script>
+    <div class="card home-card">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>

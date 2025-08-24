@@ -1,0 +1,238 @@
+/* General styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    flex-direction: column;
+}
+
+h1 {
+    color: #18b318;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+.center-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+li {
+    margin: 10px 0;
+}
+
+a {
+    text-decoration: none;
+    color: #007bff;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+}
+
+nav ul li {
+    margin: 10px 0;
+}
+
+/* Button styles */
+button {
+    background-color: #00d9ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background-color: #00b8d4; /* More consistent with the main button color */
+}
+
+body.bg-image {
+    /* background-image removed */
+    background: none;
+}
+
+.grid-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin: 24px 0;
+    justify-items: center;
+}
+
+.card {
+    width: 180px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 2px 2px 8px #eee;
+    background: #fafafa;
+}
+
+.card img {
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: #fff;
+}
+
+/* Missing style for no-image placeholder */
+.no-image-placeholder {
+    width: 100%;
+    height: 140px;
+    background-color: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    border-radius: 6px;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.rank {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 6px;
+}
+
+.scroll-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+    overflow-y: auto;
+    padding-bottom: 32px;
+    flex: 1;
+}
+
+.centered-title {
+    text-align: center;
+}
+
+.home-card {
+    width: fit-content;
+    margin: 32px auto 0 auto;
+    padding: 16px 32px;
+    text-align: center;
+}
+
+.home-card a {
+    font-size: 1.1em;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.home-card a:hover {
+    color: #0056b3;
+}
+
+/* Form styles */
+form {
+    background: #fafafa;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 2px 2px 8px #eee;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    background-color: white;
+}
+
+select:focus {
+    outline: none;
+    border-color: #00d9ff;
+    box-shadow: 0 0 5px rgba(0, 217, 255, 0.3);
+}
+
+/* Checkbox form styles */
+.checkbox-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    background-color: white;
+    margin-bottom: 15px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 5px;
+}
+
+.checkbox-item:hover {
+    background-color: #f8f9fa;
+    border-radius: 3px;
+}
+
+.checkbox-item input[type="checkbox"] {
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+}
+
+.checkbox-item label {
+    margin-bottom: 0;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+.select-all-container {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.select-all-container .checkbox-item {
+    margin-bottom: 0;
+    font-weight: bold;
+}

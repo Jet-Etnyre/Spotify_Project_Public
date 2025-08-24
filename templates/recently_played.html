@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Recently Played Tracks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1 class="centered-title">Your Recently Played Tracks</h1>
+    <div class="scroll-container">
+        <div class="grid-5">
+            {% for name, url, album_img in tracks %}
+                <div class="card">
+                    <div class="rank">{{ loop.index }}.</div>
+                    <a href="{{ url }}" target="_blank">{{ name }}</a><br>
+                    {% if album_img %}
+                        <img src="{{ album_img }}" alt="{{ name }}">
+                    {% else %}
+                        <div class="no-image-placeholder">No Image</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card home-card">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>

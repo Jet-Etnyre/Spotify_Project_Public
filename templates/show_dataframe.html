@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Playlist Tracks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="scroll-container">
+        <h1 class="centered-title">Playlist Tracks</h1>
+        <div class="grid-5">
+            {% for _, row in df_tracks.iterrows() %}
+                <div class="card">
+                    <div class="rank">{{ loop.index }}.</div>
+                    {% if row['image'] %}
+                        <img src="{{ row['image'] }}" alt="{{ row['name'] }}" class="playlist-img">
+                    {% else %}
+                        <div class="no-image-placeholder">No Image</div>
+                    {% endif %}
+                    <div class="song-title">{{ row['name'] }}</div>
+                    <div class="song-artist">{{ row['artist'] }}</div>
+                    <div class="song-album">{{ row['album'] }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="card home-card">
+            <a href="{{ url_for('home') }}">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

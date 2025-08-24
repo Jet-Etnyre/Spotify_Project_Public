@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <h1 class="centered-title">Jet Spotify Project</h1>
+    <div class="center-nav">
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('get_playlists') }}">Get Playlists</a></li>
+                <li><a href="{{ url_for('get_top_artists') }}">Get Top Artists</a></li>
+                <li><a href="{{ url_for('get_top_albums') }}">Get Top Albums</a></li>
+                <li><a href="{{ url_for('get_top_tracks') }}">Get Top Tracks</a></li>
+                <li><a href="{{ url_for('get_recently_played') }}">Get Recently Played</a></li>
+                <li><a href="{{ url_for('select_playlist') }}">Show Playlist Track Data</a></li>
+                <li><a href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Tracks</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="bg-image">
+    <h1 class="centered-title">Top Tracks</h1>
+
+    <!-- Buttons to toggle between time ranges -->
+    <div class="center-nav">
+        <a href="{{ url_for('get_top_tracks', time_range='short_term') }}">
+            <button>Last 4 Weeks</button>
+        </a>
+        <a href="{{ url_for('get_top_tracks', time_range='medium_term') }}">
+            <button>Last 6 Months</button>
+        </a>
+        <a href="{{ url_for('get_top_tracks', time_range='long_term') }}">
+            <button>Last Year</button>
+        </a>
+    </div>
+
+    <!-- Display the top tracks -->
+    <div class="scroll-container">
+        <div class="grid-5">
+            {% for track in tracks %}
+                <div class="card">
+                    <div class="rank">{{ loop.index }}.</div>
+                    <a href="{{ track[1] }}" target="_blank">{{ track[0] }}</a><br>
+                    <img src="{{ track[2][0]['url'] }}" alt="{{ track[0] }}">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="card home-card">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</body>
+</html>
