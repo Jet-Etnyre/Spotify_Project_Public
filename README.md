@@ -8,8 +8,6 @@ A Flask-based web application that gives users personalized insights into their 
 - View your **top tracks, albums, and artists** over 4 weeks, 6 months, and 1 year  
 - Browse your **Spotify playlists** with names, cover images, and links  
 - See your **recently played tracks** with album art  
-- Create and explore **sorted playlists** with deduplicated tracks  
-- Dynamic, user-friendly web interface powered by Flask and Pandas  
 
 ---
 
@@ -21,7 +19,6 @@ The app uses **Spotipy**, a Python client for the Spotify Web API, to collect li
 - The user logs in with their Spotify account via OAuth2.  
 - Spotipy retrieves playlists, recently played tracks, and top artists/albums/tracks.  
 - Data is processed with **Pandas** and rendered into Flask templates.  
-- Playlist sorting removes duplicates and supports multi-playlist selection.  
 
 ---
 
@@ -36,7 +33,7 @@ The app uses **Spotipy**, a Python client for the Spotify Web API, to collect li
 ---
 
 ## 🚧 Status  
-This project is a work in progress. Core features for top tracks, albums, artists, playlists, and recently played are complete — currently improving playlist sorting and UI visualization.  
+This project is a work in progress. Core features for top tracks, albums, artists, playlists, and recently played are complete — currently working on playlist sorting  
 
 ---
 
